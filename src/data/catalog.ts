@@ -123,6 +123,8 @@ export interface PadDesign {
   category: string;
   /** Path to original vector PDF for high-quality print output */
   sourcePdf?: string;
+  /** High-resolution image for printing (in public/print). Used for the order instead of `image`, which stays small so the site loads fast. */
+  printImage?: string;
 }
 
 export interface Category {
@@ -231,11 +233,11 @@ export const padDesigns: PadDesign[] = [
   { id: "dark-13", title: "Ford Logo", image: darkFordLogo, category: "mono" },
   { id: "anime-8", title: "JJK Manga", image: animeJjkManga, category: "mono" },
   { id: "dark-15", title: "White Skull", image: darkWhiteSkull, category: "mono" },
-  { id: "dark-16", title: "Great Wave", image: darkGreatWave, category: "mono" },
-  { id: "dark-17", title: "Chrome Figure", image: darkChromeFigure, category: "mono" },
+  { id: "dark-16", title: "Great Wave", image: darkGreatWave, category: "mono", printImage: "/print/dark-great-wave.jpg" },
+  { id: "dark-17", title: "Chrome Figure", image: darkChromeFigure, category: "mono", printImage: "/print/dark-chrome-figure.jpg" },
   { id: "mono-1", title: "Topography Dark", image: monoTopoDark, category: "mono" },
   { id: "mono-2", title: "Topography Light", image: monoTopoLight, category: "mono" },
-  { id: "mono-3", title: "Shadow Figure", image: monoShadowFigure, category: "mono" },
+  { id: "mono-3", title: "Shadow Figure", image: monoShadowFigure, category: "mono", printImage: "/print/dark-shadow-figure.jpg" },
   { id: "abstract-6", title: "Grey Circles", image: abstractGreyCircles, category: "mono" },
 
   // Multicolor
@@ -246,11 +248,11 @@ export const padDesigns: PadDesign[] = [
 
   // Sport
   { id: "sport-2", title: "Messi Yellow", image: sportMessiYellow, category: "sport" },
-  { id: "sport-3", title: "Kobe Splash", image: sportKobeSplash, category: "sport" },
-  { id: "sport-8", title: "Ronaldo Gold", image: sportRonaldoGold, category: "sport" },
+  { id: "sport-3", title: "Kobe Splash", image: sportKobeSplash, category: "sport", printImage: "/print/sport-kobe-splash.jpg" },
+  { id: "sport-8", title: "Ronaldo Gold", image: sportRonaldoGold, category: "sport", printImage: "/print/sport-ronaldo-gold.jpg" },
   { id: "sport-9", title: "Ronaldo Fire", image: sportRonaldoFire, category: "sport" },
   { id: "sport-4", title: "Real Madrid Crest", image: sportRealMadrid, category: "sport" },
-  { id: "sport-7", title: "Barcelona Neon", image: sportBarcelonaNeon, category: "sport" },
+  { id: "sport-7", title: "Barcelona Neon", image: sportBarcelonaNeon, category: "sport", printImage: "/print/sport-barcelona-neon.jpg" },
   { id: "sport-1", title: "Messi Argentina", image: sportMessiArgentina, category: "sport", sourcePdf: sportMessiArgentinaPdf },
   { id: "sport-5", title: "Messi Pop Art", image: sportMessiPop, category: "sport" },
   { id: "sport-6", title: "Real Madrid Fire", image: sportRealMadridFire, category: "sport" },

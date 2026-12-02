@@ -38,6 +38,8 @@ const Checkout = () => {
   const isCustom = searchParams.get("custom") === "1";
   const designImage = searchParams.get("image") || "";
   const sourcePdf = searchParams.get("sourcePdf") || "";
+  // Sharp version of the design for printing; falls back to the regular image
+  const printImage = searchParams.get("printImage") || designImage;
 
   const size = sizes[sizeIdx] || sizes[1];
   
@@ -154,7 +156,7 @@ const Checkout = () => {
           shipping_address: `${result.data.address}, ${result.data.city}`,
           design_id: designId || null,
           design_name: designName,
-          design_image_url: designImage.startsWith("data:") ? null : designImage || null,
+          design_image_url: printImage.startsWith("data:") ? null : printImage || null,
           dimensions: size.label,
           quantity: 1,
           is_custom_design: isCustom,
@@ -231,7 +233,7 @@ const Checkout = () => {
             dimensions: size.label,
             quantity: 1,
             isCustomDesign: isCustom,
-            designImageUrl: designImage.startsWith("data:") ? '' : designImage || '',
+            designImageUrl: printImage.startsWith("data:") ? '' : printImage || '',
           },
         },
       }).catch((err) => console.error('Failed to send factory email:', err));
