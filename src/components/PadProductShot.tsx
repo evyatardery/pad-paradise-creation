@@ -19,9 +19,9 @@ const PadProductShot = ({ image, alt, className = "" }: Props) => {
     <div
       className={`relative w-full h-full overflow-hidden ${className}`}
       style={{
-        // soft spotlight on the site's dark background, so the black roll is still visible
+        // clean white "studio" background, like a product photo
         background:
-          "radial-gradient(ellipse 80% 70% at 50% 40%, hsl(0 0% 16%) 0%, hsl(0 0% 9%) 60%, hsl(0 0% 6%) 100%)",
+          "radial-gradient(ellipse 80% 70% at 50% 40%, #ffffff 0%, #f7f7f7 60%, #ececec 100%)",
         perspective: "900px",
       }}
     >
@@ -30,7 +30,7 @@ const PadProductShot = ({ image, alt, className = "" }: Props) => {
         className="absolute transition-transform duration-500 group-hover:[transform:rotateX(14deg)_rotateY(-8deg)_rotateZ(-2deg)_scale(1.03)]"
         style={{
           left: "11%",
-          top: "2%",
+          top: "-3%",
           width: "78%",
           aspectRatio: "2 / 1",
           transform: "rotateX(22deg) rotateY(-14deg) rotateZ(-3deg)",
@@ -47,7 +47,7 @@ const PadProductShot = ({ image, alt, className = "" }: Props) => {
           className="absolute inset-0 overflow-hidden"
           style={{
             borderRadius: "4%/8%",
-            boxShadow: "0 18px 28px rgba(0,0,0,0.55), 0 6px 10px rgba(0,0,0,0.4)",
+            boxShadow: "0 16px 24px rgba(0,0,0,0.28), 0 5px 8px rgba(0,0,0,0.2)",
           }}
         >
           <img src={image} alt={alt} loading="lazy" className="w-full h-full object-cover" />
@@ -83,7 +83,7 @@ const PadProductShot = ({ image, alt, className = "" }: Props) => {
             <stop offset="1" stopColor="#151515" />
           </linearGradient>
           <radialGradient id={shadowId} cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0" stopColor="rgba(0,0,0,0.7)" />
+            <stop offset="0" stopColor="rgba(0,0,0,0.35)" />
             <stop offset="1" stopColor="rgba(0,0,0,0)" />
           </radialGradient>
         </defs>
