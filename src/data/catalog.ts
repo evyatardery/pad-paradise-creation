@@ -112,6 +112,8 @@ import darkChromeFigure from "@/assets/pads/dark-chrome-figure.jpg";
 import monoTopoDark from "@/assets/pads/mono-topo-dark.jpg";
 import monoTopoLight from "@/assets/pads/mono-topo-light.jpg";
 import monoShadowFigure from "@/assets/pads/dark-shadow-figure.png";
+// Hokusai, "Under the Wave off Kanagawa" — public domain (The Met, object 45434), recoloured blue on white
+import monoGreatWaveLight from "@/assets/pads/mono-great-wave-light.jpg";
 
 
 
@@ -238,6 +240,7 @@ export const padDesigns: PadDesign[] = [
   { id: "mono-1", title: "Topography Dark", image: monoTopoDark, category: "mono" },
   { id: "mono-2", title: "Topography Light", image: monoTopoLight, category: "mono" },
   { id: "mono-3", title: "Shadow Figure", image: monoShadowFigure, category: "mono", printImage: "/print/dark-shadow-figure.jpg" },
+  { id: "mono-4", title: "Great Wave Light", image: monoGreatWaveLight, category: "mono", printImage: "/print/mono-great-wave-light.jpg" },
   { id: "abstract-6", title: "Grey Circles", image: abstractGreyCircles, category: "mono" },
 
   // Multicolor
