@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { getDesignsByCategory, categories, PadDesign, sizes } from "@/data/catalog";
 import PadModal from "./PadModal";
+import PadProductShot from "./PadProductShot";
 
 interface Props {
   categoryId: string;
@@ -44,11 +45,7 @@ const CategoryGallery = ({ categoryId, onBack }: Props) => {
             onMouseLeave={(e) => (e.currentTarget.style.boxShadow = "0 0 0 rgba(0,0,0,0)")}
           >
             <div className="aspect-[16/10] overflow-hidden">
-              <img
-                src={pad.image}
-                alt={`משטח עכבר דגם ${pad.title} – PadZone`}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
+              <PadProductShot image={pad.image} alt={`משטח עכבר דגם ${pad.title} – PadZone`} />
             </div>
             <div className="p-3 text-center border-t border-border">
               <h4 className="text-card-foreground font-bold text-sm">{pad.title}</h4>
