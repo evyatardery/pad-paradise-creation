@@ -115,19 +115,18 @@ const DeskMockup = ({
         }}
       />
 
-      {/* ── Pad shadow (desk surface) ── */}
+      {/* ── Pad shadow (desk surface) ──
+          A pad is only ~4mm thick, so its shadow is tight and close, not a big floating blur. */}
       <div
         className="absolute pointer-events-none"
         style={{
-          top: `${padTop + 3}%`,
-          left: `${padLeft + 1.5}%`,
+          top: `${padTop + 0.6}%`,
+          left: `${padLeft + 0.3}%`,
           width: `${padW}%`,
           height: `${padH}%`,
-          background: "rgba(0,0,0,0.5)",
-          filter: "blur(22px)",
-          borderRadius: "8px",
-          transform: "scale(1.03)",
-          transformOrigin: "50% 100%",
+          background: "rgba(0,0,0,0.55)",
+          filter: "blur(6px)",
+          borderRadius: "6px",
         }}
       />
 
@@ -143,10 +142,10 @@ const DeskMockup = ({
       >
         <div className="absolute inset-0">
           <div
-            className="absolute inset-0 overflow-hidden rounded-lg"
+            className="absolute inset-0 overflow-hidden"
             style={{
-              boxShadow:
-                "0 8px 40px rgba(0,0,0,0.7), 0 2px 10px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.05)",
+              borderRadius: "6px",
+              boxShadow: "0 1px 3px rgba(0,0,0,0.6), 0 4px 14px rgba(0,0,0,0.35)",
             }}
           >
             <img
@@ -155,12 +154,49 @@ const DeskMockup = ({
               className="absolute inset-0 w-full h-full object-cover"
             />
 
-            {/* Surface glare */}
+            {/* Room lighting: the room is dark, so the pad is dimmer away from the monitor */}
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
                 background:
-                  "linear-gradient(135deg, rgba(255,255,255,0.07) 0%, transparent 35%, transparent 65%, rgba(255,255,255,0.03) 100%)",
+                  "linear-gradient(to bottom, rgba(0,0,0,0.04) 0%, rgba(0,0,0,0.16) 60%, rgba(0,0,0,0.3) 100%)",
+              }}
+            />
+
+            {/* RGB light spill from the LED strip behind the desk (turquoise left, purple right) */}
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                mixBlendMode: "screen",
+                background:
+                  "radial-gradient(ellipse 70% 90% at 0% 0%, rgba(0,225,255,0.22), transparent 70%), radial-gradient(ellipse 70% 90% at 100% 0%, rgba(190,60,255,0.22), transparent 70%)",
+              }}
+            />
+
+            {/* Soft glow from the monitor, top centre */}
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background: "radial-gradient(ellipse 60% 70% at 50% -10%, rgba(255,255,255,0.10), transparent 70%)",
+              }}
+            />
+
+            {/* Cloth texture: very fine noise so the pad looks like fabric, not a screen */}
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                opacity: 0.18,
+                mixBlendMode: "overlay",
+                backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")`,
+              }}
+            />
+
+            {/* Stitched edge: the thin dark rim gaming pads have all around */}
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                borderRadius: "6px",
+                boxShadow: "inset 0 0 0 2px rgba(12,12,14,0.9), inset 0 0 0 3px rgba(255,255,255,0.06)",
               }}
             />
 
@@ -186,16 +222,6 @@ const DeskMockup = ({
             )}
           </div>
 
-          {/* Pad bottom edge */}
-          <div
-            className="absolute bottom-0 left-0 right-0 pointer-events-none"
-            style={{
-              height: "3px",
-              background: "linear-gradient(to bottom, rgba(80,80,80,0.6), rgba(30,30,30,0.9))",
-              borderRadius: "0 0 8px 8px",
-              transform: "translateY(3px)",
-            }}
-          />
         </div>
       </div>
 
@@ -230,7 +256,7 @@ const DeskMockup = ({
             src={keyboardImg}
             alt="RGB mechanical keyboard"
             className="w-full h-full object-contain"
-            style={{ filter: "drop-shadow(0 4px 10px rgba(0,0,0,0.6))" }}
+            style={{ filter: "brightness(0.85) drop-shadow(0 3px 6px rgba(0,0,0,0.7))" }}
           />
         </div>
       )}
@@ -263,7 +289,7 @@ const DeskMockup = ({
           src={mouseImg}
           alt="Gaming mouse"
           className="w-full h-full object-contain"
-          style={{ filter: "drop-shadow(0 3px 8px rgba(0,0,0,0.6))" }}
+          style={{ filter: "brightness(0.85) drop-shadow(0 2px 5px rgba(0,0,0,0.7))" }}
         />
       </div>
 
