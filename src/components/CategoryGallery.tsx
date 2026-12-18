@@ -1,9 +1,8 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { getDesignsByCategory, categories, PadDesign, sizes } from "@/data/catalog";
+import { getDesignsByCategory, categories, PadDesign } from "@/data/catalog";
 import PadModal from "./PadModal";
-import PadProductShot from "./PadProductShot";
+import PadCard from "./PadCard";
 
 interface Props {
   categoryId: string;
@@ -33,25 +32,7 @@ const CategoryGallery = ({ categoryId, onBack }: Props) => {
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
         {designs.map((pad, i) => (
-          <motion.button
-            key={pad.id}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.04, duration: 0.3 }}
-            onClick={() => setSelectedPad(pad)}
-            className="group rounded-xl overflow-hidden bg-card border border-border hover:border-primary transition-all duration-300"
-            style={{ boxShadow: "0 0 0 rgba(0,0,0,0)" }}
-            onMouseEnter={(e) => (e.currentTarget.style.boxShadow = "0 0 15px hsl(187 100% 50% / 0.3)")}
-            onMouseLeave={(e) => (e.currentTarget.style.boxShadow = "0 0 0 rgba(0,0,0,0)")}
-          >
-            <div className="aspect-[16/10] overflow-hidden">
-              <PadProductShot image={pad.image} alt={`משטח עכבר דגם ${pad.title} – PadZone`} />
-            </div>
-            <div className="p-3 text-center border-t border-border">
-              <h4 className="text-card-foreground font-bold text-sm">{pad.title}</h4>
-              <p className="text-primary text-xs font-bold mt-1">החל מ-₪{sizes[0].price}</p>
-            </div>
-          </motion.button>
+          <PadCard key={pad.id} pad={pad} index={i} onClick={() => setSelectedPad(pad)} />
         ))}
       </div>
 
